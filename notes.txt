@@ -1,0 +1,40 @@
+STUDY NOTES: MATH FOUNDATIONS
+
+1. FUNCTION COMPOSITION
+A function takes an input and returns one output.
+Composition feeds one function's output into another: f(g(x)) means apply g first, then f.
+Example: if f(x) = 2x and g(x) = x + 3, then f(g(4)) = f(7) = 14, while g(f(4)) = g(8) = 11.
+Order matters: f(g(x)) and g(f(x)) are usually different.
+A neural network is a composition of many functions, one per layer.
+
+2. EXPONENTIALS
+An exponential function has the variable in the exponent, such as 2^x or e^x.
+The number e is about 2.718.
+Rules: a^m * a^n = a^(m+n). a^m / a^n = a^(m-n). (a^m)^n = a^(mn). a^0 = 1 when a is not 0.
+e^x is always positive and grows faster as x increases.
+
+3. LOGARITHMS
+A logarithm answers: what power gives this number? log_2(8) = 3 because 2^3 = 8.
+ln(x) is the logarithm with base e, so ln(e^x) = x, and e^(ln x) = x for x > 0.
+Rules (for positive a and b): ln(ab) = ln(a) + ln(b). ln(a/b) = ln(a) - ln(b). ln(a^n) = n ln(a).
+ln(1) = 0. The logarithm of zero or a negative number is not defined for real numbers.
+Logs turn products into sums, which helps avoid very small numbers when multiplying many probabilities.
+
+4. RATES OF CHANGE
+The average rate of change of f between x and x + h is (f(x + h) - f(x)) / h.
+It is the slope of the straight line through those two points on the graph.
+For f(x) = x^2 at x = 3:
+h = 0.1 gives 6.1
+h = 0.01 gives 6.01
+h = 0.001 gives 6.001
+As h gets closer to 0, the value approaches 6.
+
+5. DERIVATIVES
+The derivative f'(x) is the value the rate of change approaches as h approaches 0.
+It is the slope of the graph at a single point.
+Power rule: the derivative of x^n is n * x^(n-1). So the derivative of x^2 is 2x.
+The derivative of e^x is e^x. The derivative of ln(x) is 1/x, for x > 0.
+Sum rule: (f + g)' = f' + g'.
+Product rule: (fg)' = f'g + fg'.
+Chain rule: the derivative of f(g(x)) is f'(g(x)) * g'(x).
+Example: the derivative of (3x + 1)^2 is 2(3x + 1) * 3 = 6(3x + 1).
