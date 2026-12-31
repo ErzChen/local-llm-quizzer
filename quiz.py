@@ -2,15 +2,16 @@ from ollama import chat
 import json
 from pathlib import Path
 
-with open("notes.txt", encoding="utf-8") as file: 
-    notes = file.read()
+notes_path = Path("notes.txt")
+notes = notes_path.read_text(encoding="utf-8")
 
 missed = []
 question = ""
 is_missed = False
-if Path("missed.json").exists():
-    with open("missed.json", encoding="utf-8") as file:
-        missed = json.load(file)
+missed_path = Path("missed.json")
+
+if missed_path.exists():
+    missed = json.loads(missed_path.read_text(encoding="utf-8"))
 
 if missed:
     question = missed[0]
@@ -62,5 +63,4 @@ if not is_correct and not is_missed:
 if is_correct and is_missed:
     missed.remove(question)
 
-with open("missed.json", "w", encoding="utf-8") as file:
-    json.dump(missed, file)
+missed_path.write_text(json.dumps(missed), encoding="utf-8")
