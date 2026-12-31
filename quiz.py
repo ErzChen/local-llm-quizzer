@@ -1,7 +1,9 @@
 from ollama import chat
+import json
+from pathlib import Path
 
-with open("notes.txt", encoding="utf-8") as f: 
-    notes = f.read()
+with open("notes.txt", encoding="utf-8") as file: 
+    notes = file.read()
 
 prompt = f"""Here are my study notes:
 {notes}
@@ -26,7 +28,9 @@ What you asked:
 {question}
 My answer:
 {answer}
-Is my answer correct or incorrect, please state one with reasoning."""
+Reply in exactly two lines.
+Line 1: CORRECT or INCORRECT
+Line 2: one sentence explaining why."""
 
 check_response = chat(
     model="qwen3:4b",
@@ -35,5 +39,18 @@ check_response = chat(
         "content": grade_prompt
     }]
 )
+check_response_message = check_response.message.content
+print(check_response_message)
+first_line = check_response_message.strip().split("\n")[0]
+is_correct = first_line.strip("*. ").upper() == "CORRECT"
 
-print(check_response.message.content)
+missed = []
+if Path("missed.json").exists():
+    with open("missed.json", encoding="utf-8") as file:
+        missed = json.load(file)
+
+if not is_correct:
+    missed.append(question)
+
+with open("missed.json", "w", encoding="utf-8") as file:
+    json.dump(missed, file)
