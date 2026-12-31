@@ -5,21 +5,33 @@ from pathlib import Path
 with open("notes.txt", encoding="utf-8") as file: 
     notes = file.read()
 
-prompt = f"""Here are my study notes:
-{notes}
-Ask me one question that can be answered from these notes.
-Write only the question, not the answer."""
+missed = []
+question = ""
+is_missed = False
+if Path("missed.json").exists():
+    with open("missed.json", encoding="utf-8") as file:
+        missed = json.load(file)
 
-messages = [{
-    "role": "user",
-    "content": prompt
-}]
-response = chat(
-    model="qwen3:4b",
-    messages=messages
-)
+if missed:
+    question = missed[0]
+    is_missed = True
+else:
+    prompt = f"""Here are my study notes:
+    {notes}
+    Ask me one question that can be answered from these notes.
+    Write only the question, not the answer."""
 
-question = response.message.content
+    messages = [{
+        "role": "user",
+        "content": prompt
+    }]
+    response = chat(
+        model="qwen3:4b",
+        messages=messages
+    )
+
+    question = response.message.content
+
 print(question)
 answer = input("Your answer: ")
 grade_prompt = f"""Here are my study notes:
@@ -44,13 +56,11 @@ print(check_response_message)
 first_line = check_response_message.strip().split("\n")[0]
 is_correct = first_line.strip("*. ").upper() == "CORRECT"
 
-missed = []
-if Path("missed.json").exists():
-    with open("missed.json", encoding="utf-8") as file:
-        missed = json.load(file)
-
-if not is_correct:
+if not is_correct and not is_missed:
     missed.append(question)
+
+if is_correct and is_missed:
+    missed.remove(question)
 
 with open("missed.json", "w", encoding="utf-8") as file:
     json.dump(missed, file)
