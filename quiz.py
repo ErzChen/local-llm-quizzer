@@ -2,6 +2,7 @@ from ollama import chat
 import json
 from pathlib import Path
 import grader
+import generator
 
 notes_path = Path("notes.txt")
 notes = notes_path.read_text(encoding="utf-8")
@@ -18,21 +19,7 @@ if missed:
     question = missed[0]
     is_missed = True
 else:
-    prompt = f"""Here are my study notes:
-    {notes}
-    Ask me one question that can be answered from these notes.
-    Write only the question, not the answer."""
-
-    messages = [{
-        "role": "user",
-        "content": prompt
-    }]
-    response = chat(
-        model="qwen3:4b",
-        messages=messages
-    )
-
-    question = response.message.content
+    question = generator.create_question(notes)
 
 print(question)
 answer = input("Your answer: ")
