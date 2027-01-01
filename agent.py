@@ -4,39 +4,33 @@ from ollama import chat
 messages = [
     {
         "role": "user",
-        "content": "What do my notes say?"
-    },
-    {
-        "role": "user",
-        "content": "I got incorrect. Save my score."
+        "content": "Read my notes. After you've seen them, record a correct answer."
     }
 ]
-response = chat(
-    model="qwen3:4b",
-    messages=messages,
-    tools=[tools.read_note, tools.save_score]
-)
-messages.append(response.message)
 
 toolFunc = {
     "read_note": tools.read_note,
     "save_score": tools.save_score
 }
 
-for call in response.message.tool_calls or []:
-    function = toolFunc[call.function.name]
-    result = function(**call.function.arguments)
-    messages.append({
-        "role": "tool",
-        "tool_name": call.function.name,
-        "content": str(result)
-    })
-    print(call.function.name, call.function.arguments, "->", result)
+while True:
+    response = chat(
+        model="qwen3:4b",
+        messages=messages,
+        tools=[tools.read_note, tools.save_score]
+    )
+    messages.append(response.message)
 
-final = chat(
-    model="qwen3:4b",
-    messages=messages,
-    tools=[tools.read_note, tools.save_score]
-)
+    if not response.message.tool_calls:
+        print(response.message.content)
+        break
 
-print(final.message.content)
+    for call in response.message.tool_calls:
+        function = toolFunc[call.function.name]
+        result = function(**call.function.arguments)
+        messages.append({
+            "role": "tool",
+            "tool_name": call.function.name,
+            "content": str(result)
+        })
+        print(call.function.name, call.function.arguments, "->", result)
