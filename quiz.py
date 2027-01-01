@@ -1,11 +1,7 @@
-from ollama import chat
-import json
 from pathlib import Path
+import json
 import grader
 import generator
-
-notes_path = Path("notes.txt")
-notes = notes_path.read_text(encoding="utf-8")
 
 missed = []
 question = ""
@@ -19,7 +15,7 @@ if missed:
     question = missed[0]
     is_missed = True
 else:
-    question = generator.create_question(notes)
+    question = generator.create_question()
 
 print(question)
 answer = input("Your answer: ")
