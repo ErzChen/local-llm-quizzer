@@ -1,0 +1,132 @@
+[
+  {
+    "question": "If f(x) = 2x and g(x) = x + 3, what is f(g(4))?",
+    "answer": "14",
+    "expected": true
+  },
+  {
+    "question": "If f(x) = 2x and g(x) = x + 3, what is f(g(4))?",
+    "answer": "11",
+    "expected": false
+  },
+  {
+    "question": "In f(g(x)), which function is applied first?",
+    "answer": "g goes first, and its output goes into f",
+    "expected": true
+  },
+  {
+    "question": "In f(g(x)), which function is applied first?",
+    "answer": "f",
+    "expected": false
+  },
+  {
+    "question": "In f(g(x)), which function is applied first?",
+    "answer": "I don't know",
+    "expected": false
+  },
+  {
+    "question": "What is a^m * a^n?",
+    "answer": "a^(m+n)",
+    "expected": true
+  },
+  {
+    "question": "What is a^m * a^n?",
+    "answer": "a^(mn)",
+    "expected": false
+  },
+  {
+    "question": "What is a^0 when a is not 0?",
+    "answer": "one",
+    "expected": true
+  },
+  {
+    "question": "What is a^0 when a is not 0?",
+    "answer": "0",
+    "expected": false
+  },
+  {
+    "question": "Roughly what is the number e?",
+    "answer": "about 2.72",
+    "expected": true
+  },
+  {
+    "question": "Roughly what is the number e?",
+    "answer": "3.14",
+    "expected": false
+  },
+  {
+    "question": "Roughly what is the number e?",
+    "answer": "",
+    "expected": false
+  },
+  {
+    "question": "What is log_2(8)?",
+    "answer": "3",
+    "expected": true
+  },
+  {
+    "question": "What is log_2(8)?",
+    "answer": "4",
+    "expected": false
+  },
+  {
+    "question": "What is ln(ab) for positive a and b?",
+    "answer": "the natural log of a plus the natural log of b",
+    "expected": true
+  },
+  {
+    "question": "What is ln(ab) for positive a and b?",
+    "answer": "ln(a) * ln(b)",
+    "expected": false
+  },
+  {
+    "question": "For f(x) = x^2 at x = 3, what does the rate of change approach as h approaches 0?",
+    "answer": "6",
+    "expected": true
+  },
+  {
+    "question": "For f(x) = x^2 at x = 3, what does the rate of change approach as h approaches 0?",
+    "answer": "9",
+    "expected": false
+  },
+  {
+    "question": "What is the average rate of change of f between x and x + h?",
+    "answer": "(f(x+h) - f(x)) / h",
+    "expected": true
+  },
+  {
+    "question": "What is the average rate of change of f between x and x + h?",
+    "answer": "f(x+h) - f(x)",
+    "expected": false
+  },
+  {
+    "question": "What is the derivative of x^2?",
+    "answer": "2x",
+    "expected": true
+  },
+  {
+    "question": "What is the derivative of x^2?",
+    "answer": "x",
+    "expected": false
+  },
+  {
+    "question": "What is the product rule for (fg)'?",
+    "answer": "f'g + fg'",
+    "expected": true
+  },
+  {
+    "question": "What is the product rule for (fg)'?",
+    "answer": "f'g'",
+    "expected": false
+  },
+  {
+    "question": "What is the chain rule for the derivative of f(g(x))?",
+    "answer": "multiply f'(g(x)) by g'(x)",
+    "expected": true
+  },
+  {
+    "question": "What is the chain rule for the derivative of f(g(x))?",
+    "answer": "f'(g(x))",
+    "expected": false
+  }
+]

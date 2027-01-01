@@ -2,6 +2,8 @@ from pathlib import Path
 from ollama import chat
 
 def grade(question: str, answer: str) -> bool:
+    if not answer.strip():
+        return False
     notes_path = Path("notes.txt")
     notes = notes_path.read_text(encoding="utf-8")
     grade_prompt = f"""Here are my study notes:
