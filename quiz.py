@@ -2,6 +2,7 @@ from pathlib import Path
 import json
 import grader
 import generator
+import tools
 
 missed = []
 question = ""
@@ -30,6 +31,7 @@ else:
 print(question)
 answer = input("Your answer: ")
 is_correct = grader.grade(question, answer)
+tools.save_score(is_correct)
 
 if not is_correct and not is_missed:
     missed.append(question)
